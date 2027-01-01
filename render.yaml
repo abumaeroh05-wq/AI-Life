@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-life-alb001
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: AI_LIFE_DATA
+        value: /tmp/ai-life-data
+      - key: SIMULATION_INTERVAL
+        value: "0.45"
